@@ -13,7 +13,8 @@ from datetime import date
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 DATA_DIR = os.path.join(HERE, 'data')
-SITE = 'https://www.thermex.uz'   # must match the CNAME file (GitHub Pages redirects the other host here)
+SITE = 'https://www.thermex.uz'
+METRIKA_ID = 114973322            # Yandex Metrica counter (metrika.yandex.ru); automatic goals count calls, messengers, forms   # must match the CNAME file (GitHub Pages redirects the other host here)
 CATALOG_JS = ('/assets/js/catalog-data.js',)
 # Warranty on the tank shown on the site, in months. Thermex quotes up to 84 for some
 # series, but the warranty given in Uzbekistan is 5 years, so longer values are capped.
@@ -456,11 +457,15 @@ def head(title, desc, path, og_image=IMG + 'og-cover.jpg', scripts=(), noindex=F
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="/assets/css/site.css">
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+  <!-- Yandex.Metrika counter -->
+  <script>(function(m,e,t,r,i,k,a){{m[i]=m[i]||function(){{(m[i].a=m[i].a||[]).push(arguments)}};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){{if(document.scripts[j].src===r){{return;}}}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)}})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id={METRIKA_ID}','ym');ym({METRIKA_ID},'init',{{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true}});</script>
+  <!-- /Yandex.Metrika counter -->
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','GTM-5CR79S9Z');</script>
 {extra_scripts}  <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
+<noscript><div><img src="https://mc.yandex.ru/watch/{METRIKA_ID}" style="position:absolute;left:-9999px;" alt=""></div></noscript>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5CR79S9Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 {sprite()}
 '''
