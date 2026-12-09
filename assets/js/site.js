@@ -251,6 +251,15 @@
     });
   });
 
+  /* Contact clicks → Google Analytics events (Yandex Metrica counts them with its automatic goals) */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || typeof window.gtag !== 'function') return;
+    var href = a.getAttribute('href');
+    var type = href.indexOf('tel:') === 0 ? 'phone' : href.indexOf('wa.me') > -1 ? 'whatsapp' : href.indexOf('t.me') > -1 ? 'telegram' : '';
+    if (type) window.gtag('event', 'contact_click', { method: type, link_url: href, page_path: location.pathname });
+  });
+
   /* Current year */
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
